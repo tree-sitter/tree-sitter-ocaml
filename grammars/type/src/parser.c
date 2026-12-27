@@ -11,7 +11,7 @@
 #elif defined(__clang__)
 #pragma clang optimize off
 #elif defined(__GNUC__)
-#pragma GCC optimize ("O0")
+#pragma GCC optimize ("O0", "jump-tables")
 #endif
 
 #define LANGUAGE_VERSION 15
@@ -618845,7 +618845,7 @@ TS_PUBLIC const TSLanguage *tree_sitter_ocaml_type(void) {
     .max_reserved_word_set_size = 55,
     .metadata = {
       .major_version = 0,
-      .minor_version = 25,
+      .minor_version = 26,
       .patch_version = 0,
     },
   };
