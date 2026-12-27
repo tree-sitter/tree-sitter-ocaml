@@ -627,6 +627,24 @@ x lsl 1;;
       right: (number))))
 
 ===========================
+Let operator with invalid character
+:error
+===========================
+
+(let*.);;
+
+---
+
+===========================
+And operator with invalid character
+:error
+===========================
+
+(and+~);;
+
+---
+
+===========================
 If, while and for
 ===========================
 
