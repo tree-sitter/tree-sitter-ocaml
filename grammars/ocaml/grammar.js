@@ -1134,7 +1134,7 @@ export default grammar({
       choice($._simple_type, $.labeled_tuple_element_type),
       optional(seq(
         '*',
-        choice($._tuple_type_rhs),
+        $._tuple_type_rhs,
       )),
     ),
 

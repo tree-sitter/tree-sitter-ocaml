@@ -5358,13 +5358,8 @@
                   "value": "*"
                 },
                 {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_tuple_type_rhs"
-                    }
-                  ]
+                  "type": "SYMBOL",
+                  "name": "_tuple_type_rhs"
                 }
               ]
             },
