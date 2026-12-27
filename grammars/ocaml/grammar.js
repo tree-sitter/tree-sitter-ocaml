@@ -1415,11 +1415,6 @@ export default grammar({
       $._expression,
     ),
 
-    _sequence_content: $ => seq(
-      sep1(';', $._expression),
-      optional(';'),
-    ),
-
     record_expression: $ => seq(
       choice('{', '#{'),
       optional(seq(
