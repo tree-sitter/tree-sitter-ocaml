@@ -438,8 +438,12 @@
                   "type": "SEQ",
                   "members": [
                     {
-                      "type": "SYMBOL",
-                      "name": "_value_name"
+                      "type": "FIELD",
+                      "name": "pattern",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_value_name"
+                      }
                     },
                     {
                       "type": "SYMBOL",

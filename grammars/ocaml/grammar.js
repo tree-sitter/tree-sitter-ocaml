@@ -317,7 +317,7 @@ export default grammar({
     let_binding: $ => seq(
       choice(
         field('pattern', $._binding_pattern_no_exn),
-        parenthesize(seq($._value_name, $._at_mode)),
+        parenthesize(seq(field('pattern', $._value_name), $._at_mode)),
       ),
       optional(seq(
         repeat($._parameter),

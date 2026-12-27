@@ -4212,10 +4212,18 @@
       },
       "pattern": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": "_binding_pattern_no_exn",
+            "named": true
+          },
+          {
+            "type": "parenthesized_operator",
+            "named": true
+          },
+          {
+            "type": "value_name",
             "named": true
           }
         ]
@@ -4249,14 +4257,6 @@
         },
         {
           "type": "parameter",
-          "named": true
-        },
-        {
-          "type": "parenthesized_operator",
-          "named": true
-        },
-        {
-          "type": "value_name",
           "named": true
         }
       ]
