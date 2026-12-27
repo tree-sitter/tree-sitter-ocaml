@@ -526,7 +526,7 @@ let _ = fun x @ mode -> _
       body: (hole_expression)))
   (value_definition
     (let_binding
-      (value_name)
+      pattern: (value_name)
       mode: (mode)
       body: (hole_expression)))
   (value_definition
