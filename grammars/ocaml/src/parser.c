@@ -25494,11 +25494,11 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 398:
       ACCEPT_TOKEN(sym_let_operator);
-      if (set_contains(aux_sym_pow_operator_token1_character_set_1, 9, lookahead)) ADVANCE(398);
+      if (set_contains(sym_indexing_operator_character_set_1, 9, lookahead)) ADVANCE(398);
       END_STATE();
     case 399:
       ACCEPT_TOKEN(sym_let_and_operator);
-      if (set_contains(aux_sym_pow_operator_token1_character_set_1, 9, lookahead)) ADVANCE(399);
+      if (set_contains(sym_indexing_operator_character_set_1, 9, lookahead)) ADVANCE(399);
       END_STATE();
     case 400:
       ACCEPT_TOKEN(sym_match_operator);

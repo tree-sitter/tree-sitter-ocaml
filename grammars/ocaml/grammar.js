@@ -3,6 +3,7 @@
 
 const OP_CHAR = /[!$%&*+\-./:<=>?@^|~]/;
 const HASH_OP_CHAR = /[#!$%&*+\-./:<=>?@^|~]/;
+const DOT_OP_CHAR = /[!$%&*+\-/:=>?@^|]/;
 const NUMBER = token(choice(
   /#?[0-9][0-9_]*(\.[0-9_]*)?([eE][+\-]?[0-9][0-9_]*)?[g-zG-Z]?/,
   /#?0[xX][0-9A-Fa-f][0-9A-Fa-f_]*(\.[0-9A-Fa-f_]*)?([pP][+\-]?[0-9][0-9_]*)?[g-zG-Z]?/,
@@ -2417,7 +2418,7 @@ export default grammar({
     assign_operator: $ => /:=/,
 
     indexing_operator: $ => token(
-      seq('.', /[!$%&*+\-/:=>?@^|]/, repeat(OP_CHAR)),
+      seq('.', DOT_OP_CHAR, repeat(OP_CHAR)),
     ),
 
     indexing_operator_path: $ => choice(
@@ -2426,11 +2427,11 @@ export default grammar({
     ),
 
     let_operator: $ => token(
-      seq('let', /[$&*+\-/<=>@^|]/, repeat(OP_CHAR)),
+      seq('let', /[$&*+\-/<=>@^|]/, repeat(DOT_OP_CHAR)),
     ),
 
     let_and_operator: $ => token(
-      seq('and', /[$&*+\-/<=>@^|]/, repeat(OP_CHAR)),
+      seq('and', /[$&*+\-/<=>@^|]/, repeat(DOT_OP_CHAR)),
     ),
 
     match_operator: $ => token(
