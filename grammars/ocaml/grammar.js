@@ -1412,7 +1412,7 @@ export default grammar({
 
     comprehension_guard: $ => seq(
       'when',
-      $._expression,
+      field('expression', $._expression),
     ),
 
     record_expression: $ => seq(

@@ -616557,7 +616557,7 @@ static const TSParseActionEntry ts_parse_actions[] = {
   [12020] = {.entry = {.count = 1, .reusable = true}}, SHIFT(9394),
   [12022] = {.entry = {.count = 1, .reusable = true}}, SHIFT(3865),
   [12024] = {.entry = {.count = 1, .reusable = true}}, SHIFT(5716),
-  [12026] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_comprehension_guard, 2, 0, 0),
+  [12026] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_comprehension_guard, 2, 0, 31),
   [12028] = {.entry = {.count = 1, .reusable = true}}, SHIFT(5096),
   [12030] = {.entry = {.count = 1, .reusable = true}}, SHIFT(101),
   [12032] = {.entry = {.count = 1, .reusable = true}}, SHIFT(659),

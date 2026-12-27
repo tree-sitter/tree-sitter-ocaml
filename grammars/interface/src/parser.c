@@ -630569,7 +630569,7 @@ static const TSParseActionEntry ts_parse_actions[] = {
   [11817] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_tag_specification, 5, 0, 0),
   [11819] = {.entry = {.count = 1, .reusable = true}}, REDUCE(aux_sym_tag_specification_repeat1, 2, 0, 0),
   [11821] = {.entry = {.count = 1, .reusable = true}}, SHIFT(2864),
-  [11823] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_comprehension_guard, 2, 0, 0),
+  [11823] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_comprehension_guard, 2, 0, 37),
   [11825] = {.entry = {.count = 1, .reusable = true}}, SHIFT(10415),
   [11827] = {.entry = {.count = 1, .reusable = true}}, SHIFT(4448),
   [11829] = {.entry = {.count = 1, .reusable = true}}, SHIFT(7292),
