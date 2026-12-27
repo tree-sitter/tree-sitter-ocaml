@@ -1454,7 +1454,7 @@ export default grammar({
         field('expression', $._simple_expression),
       ),
       seq(
-        choice('~', '?'),
+        '~',
         '(',
         $._label_name,
         $._type_constrained,
