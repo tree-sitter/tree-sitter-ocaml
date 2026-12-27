@@ -8,6 +8,7 @@ let rec x = y and y = x
 let x, y = y, x
 let x : 'a . 'a t = y
 let f ~x ~l:y ~(x : t) ?(l = y) ?l:((x, y) : t = xy) = x
+let f ?(x : t) = x
 let f (type t) x : t = x
 let f x :> t = x
 let+ x = a and+ y = b
@@ -86,6 +87,15 @@ let f 'a' .. 'z' = x
           (type_constructor))
         default: (value_path
           (value_name)))
+      body: (value_path
+        (value_name))))
+  (value_definition
+    (let_binding
+      pattern: (value_name)
+      (parameter
+        pattern: (value_pattern)
+        type: (type_constructor_path
+          (type_constructor)))
       body: (value_path
         (value_name))))
   (value_definition
