@@ -576,6 +576,15 @@ f ~\#type ?\#module:x ~(\#val:x);;
           (type_constructor))))))
 
 ===========================
+Optional argument with type constraint
+:error
+===========================
+
+f ?(x : t);;
+
+---
+
+===========================
 Operators
 ===========================
 
