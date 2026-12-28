@@ -576,6 +576,15 @@ f ~\#type ?\#module:x ~(\#val:x);;
           (type_constructor))))))
 
 ===========================
+Optional argument with type constraint
+:error
+===========================
+
+f ?(x : t);;
+
+---
+
+===========================
 Operators
 ===========================
 
@@ -616,6 +625,24 @@ x lsl 1;;
         (value_name))
       operator: (pow_operator)
       right: (number))))
+
+===========================
+Let operator with invalid character
+:error
+===========================
+
+(let*.);;
+
+---
+
+===========================
+And operator with invalid character
+:error
+===========================
+
+(and+~);;
+
+---
 
 ===========================
 If, while and for

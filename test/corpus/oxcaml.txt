@@ -121,7 +121,7 @@ Comprehensions
         expression: (value_path
           (value_name))
         (comprehension_guard
-          (value_path
+          expression: (value_path
             (value_name))))))
   (expression_item
     (array_expression
@@ -144,7 +144,7 @@ Comprehensions
             in: (value_path
               (value_name))))
         (comprehension_guard
-          (value_path
+          expression: (value_path
             (value_name)))))))
 
 ===========================
@@ -526,7 +526,7 @@ let _ = fun x @ mode -> _
       body: (hole_expression)))
   (value_definition
     (let_binding
-      (value_name)
+      pattern: (value_name)
       mode: (mode)
       body: (hole_expression)))
   (value_definition
