@@ -14,7 +14,7 @@ classifiers = [
   "Topic :: Text Processing :: Linguistic",
   "Typing :: Typed",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license.text = "MIT"
 readme = "bindings/python/README.md"
 
@@ -25,5 +25,5 @@ Homepage = "https://github.com/tree-sitter/tree-sitter-ocaml"
 core = ["tree-sitter~=0.26"]
 
 [tool.cibuildwheel]
-build = "cp310-*"
+build = ["cp311-*", "cp315t-*"]
 build-frontend = "build"
