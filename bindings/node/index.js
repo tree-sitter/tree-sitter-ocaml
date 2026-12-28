@@ -3,14 +3,14 @@ import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 
-const binding = typeof process.versions.bun === 'string' ?
-  await import(`${root}/prebuilds/${process.platform}-${process.arch}/tree-sitter-ocaml.node`) :
+const binding = typeof process.versions.bun === 'string' && Bun.isStandaloneExecutable ?
+  require(`../../prebuilds/${process.platform}-${process.arch}/tree-sitter-ocaml.node`) :
   (await import('node-gyp-build')).default(root);
 
 try {
-  const ocamlNodeTypes = await import(`${root}/grammars/ocaml/src/node-types.json`, {with: {type: 'json'}});
-  const ocamlInterfaceNodeTypes = await import(`${root}/grammars/interface/src/node-types.json`, {with: {type: 'json'}});
-  const ocamlTypeNodeTypes = await import(`${root}/grammars/type/src/node-types.json`, {with: {type: 'json'}});
+  const ocamlNodeTypes = await import('../../grammars/ocaml/src/node-types.json', {with: {type: 'json'}});
+  const ocamlInterfaceNodeTypes = await import('../../grammars/interface/src/node-types.json', {with: {type: 'json'}});
+  const ocamlTypeNodeTypes = await import('../../grammars/type/src/node-types.json', {with: {type: 'json'}});
 
   binding.ocaml.nodeTypeInfo = ocamlNodeTypes.default;
   binding.ocaml_interface.nodeTypeInfo = ocamlInterfaceNodeTypes.default;
