@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.13)
+cmake_minimum_required(VERSION 3.18)
 
 project(tree-sitter-ocaml
         VERSION "0.26.0"
@@ -8,6 +8,7 @@ project(tree-sitter-ocaml
 
 option(BUILD_SHARED_LIBS "Build using shared libraries" ON)
 option(TREE_SITTER_REUSE_ALLOCATOR "Reuse the library allocator" OFF)
+option(TREE_SITTER_GENERATE "Regenerate the parser" OFF)
 
 set(TREE_SITTER_ABI_VERSION 15 CACHE STRING "Tree-sitter ABI version")
 if(NOT ${TREE_SITTER_ABI_VERSION} MATCHES "^[0-9]+$")
@@ -17,25 +18,45 @@ endif()
 
 include(GNUInstallDirs)
 
-find_program(TREE_SITTER_CLI tree-sitter DOC "Tree-sitter CLI" REQUIRED)
+find_program(TREE_SITTER_CLI tree-sitter DOC "Tree-sitter CLI")
 
 macro(add_parser name)
-    add_custom_command(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json"
-                              "${CMAKE_CURRENT_SOURCE_DIR}/src/node-types.json"
-                       DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/grammar.js"
-                       COMMAND "${TREE_SITTER_CLI}" generate grammar.js --no-parser
-                       WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-                       COMMENT "Generating grammar.json")
+    if(TREE_SITTER_GENERATE OR NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json OR
+       NOT ${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json IS_NEWER_THAN ${CMAKE_CURRENT_SOURCE_DIR}/grammar.js)
+        if(NOT TREE_SITTER_CLI)
+            message(FATAL_ERROR "Could not find TREE_SITTER_CLI")
+        endif()
 
-    add_custom_command(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/src/parser.c"
-                       BYPRODUCTS "${CMAKE_CURRENT_SOURCE_DIR}/src/tree_sitter/parser.h"
-                                  "${CMAKE_CURRENT_SOURCE_DIR}/src/tree_sitter/alloc.h"
-                                  "${CMAKE_CURRENT_SOURCE_DIR}/src/tree_sitter/array.h"
-                       DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json"
-                       COMMAND "${TREE_SITTER_CLI}" generate src/grammar.json
-                                --abi=${TREE_SITTER_ABI_VERSION}
-                       WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-                       COMMENT "Generating parser.c")
+        add_custom_command(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json"
+                                "${CMAKE_CURRENT_SOURCE_DIR}/src/node-types.json"
+                        DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/grammar.js"
+                        COMMAND "${TREE_SITTER_CLI}" generate grammar.js --no-parser
+                        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+                        COMMENT "Generating grammar.json")
+
+        set(TREE_SITTER_GENERATE ON)
+    else()
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS grammar.js)
+    endif()
+
+    if(TREE_SITTER_GENERATE OR NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/src/parser.c OR
+       NOT ${CMAKE_CURRENT_SOURCE_DIR}/src/parser.c IS_NEWER_THAN ${CMAKE_CURRENT_SOURCE_DIR}/grammar.json)
+        if(NOT TREE_SITTER_CLI)
+            message(FATAL_ERROR "Could not find TREE_SITTER_CLI")
+        endif()
+
+        add_custom_command(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/src/parser.c"
+                        BYPRODUCTS "${CMAKE_CURRENT_SOURCE_DIR}/src/tree_sitter/parser.h"
+                                    "${CMAKE_CURRENT_SOURCE_DIR}/src/tree_sitter/alloc.h"
+                                    "${CMAKE_CURRENT_SOURCE_DIR}/src/tree_sitter/array.h"
+                        DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json"
+                        COMMAND "${TREE_SITTER_CLI}" generate src/grammar.json
+                                    --abi=${TREE_SITTER_ABI_VERSION}
+                        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+                        COMMENT "Generating parser.c")
+    else()
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS src/grammar.json)
+    endif()
 
     add_library(tree-sitter-${name} "${CMAKE_CURRENT_SOURCE_DIR}/src/parser.c")
     target_sources(tree-sitter-${name} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/scanner.c")
@@ -52,19 +73,23 @@ macro(add_parser name)
                           PROPERTIES
                           C_STANDARD 11
                           POSITION_INDEPENDENT_CODE ON
-                          SOVERSION "${TREE_SITTER_ABI_VERSION}.${PROJECT_VERSION_MAJOR}"
+                          SOVERSION ${TREE_SITTER_ABI_VERSION}.${PROJECT_VERSION_MAJOR}
                           DEFINE_SYMBOL "")
 
-    configure_file("${CMAKE_SOURCE_DIR}/bindings/c/tree-sitter-${name}.pc.in"
-                   "${CMAKE_CURRENT_BINARY_DIR}/tree-sitter-${name}.pc" @ONLY)
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        target_link_options(tree-sitter-${name} PRIVATE "LINKER:-z,relro,-z,now")
+    endif()
 
-    install(DIRECTORY "${CMAKE_SOURCE_DIR}/bindings/c/tree_sitter"
-            DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
+    configure_file("${CMAKE_SOURCE_DIR}/bindings/c/tree-sitter-${name}.pc.in"
+                   tree-sitter-${name}.pc @ONLY)
+
+    install(DIRECTORY bindings/c/tree_sitter
+            DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
             FILES_MATCHING PATTERN "*.h")
-    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/tree-sitter-${name}.pc"
-            DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/pkgconfig")
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/tree-sitter-${name}.pc
+            DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/pkgconfig)
     install(TARGETS tree-sitter-${name}
-            LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
 endmacro()
 
 add_subdirectory(grammars/ocaml tree-sitter-ocaml)
@@ -75,8 +100,10 @@ add_subdirectory(grammars/type tree-sitter-ocaml-type)
 
 file(GLOB QUERIES queries/*.scm)
 install(FILES ${QUERIES}
-        DESTINATION "${CMAKE_INSTALL_DATADIR}/tree-sitter/queries/ocaml")
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/tree-sitter/queries/ocaml)
 
-add_custom_target(ts-test "${TREE_SITTER_CLI}" test
-                  WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-                  COMMENT "tree-sitter test")
+if(TREE_SITTER_CLI)
+    add_custom_target(ts-test ${TREE_SITTER_CLI} test
+                    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+                    COMMENT "tree-sitter test")
+endif()

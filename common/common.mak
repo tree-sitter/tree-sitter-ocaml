@@ -1,6 +1,7 @@
 LANGUAGE_NAME := tree-sitter-$(PARSER_NAME)
 HOMEPAGE_URL := https://github.com/tree-sitter/tree-sitter-ocaml
 VERSION := 0.26.0
+DESCRIPTION := OCaml grammar for tree-sitter
 
 # repository
 SRC_DIR := src
@@ -44,6 +45,9 @@ else
 	SOEXTVER_MAJOR = $(SOEXT).$(SONAME_MAJOR)
 	SOEXTVER = $(SOEXT).$(SONAME_MAJOR).$(SONAME_MINOR)
 	LINKSHARED = -shared -Wl,-soname,lib$(LANGUAGE_NAME).$(SOEXTVER)
+ifneq ($(findstring linux,$(MACHINE)),)
+	LINKSHARED += -Wl,-z,relro,-z,now
+endif
 ifneq ($(filter $(shell uname),FreeBSD NetBSD DragonFly),)
 	PCLIBDIR := $(PREFIX)/libdata/pkgconfig
 endif
