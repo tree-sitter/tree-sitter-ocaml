@@ -21,7 +21,7 @@ type NodeInfo =
 /**
  * The tree-sitter language object for OCaml.
  *
- * @see {@linkcode https://tree-sitter.github.io/node-tree-sitter/interfaces/Parser.Language.html Parser.Language}
+ * @see {@linkcode https://tree-sitter.github.io/node-tree-sitter/interfaces/Language.html Parser.Language}
  */
 type Language = {
   name: string;
@@ -43,21 +43,21 @@ type Language = {
 /**
  * The tree-sitter language object for OCaml.
  *
- * @see {@linkcode https://tree-sitter.github.io/node-tree-sitter/interfaces/Parser.Language.html Parser.Language}
+ * @see {@linkcode https://tree-sitter.github.io/node-tree-sitter/interfaces/Language.html Parser.Language}
  */
 export const ocaml: Language;
 
 /**
  * The tree-sitter language object for OCaml interfaces.
  *
- * @see {@linkcode https://tree-sitter.github.io/node-tree-sitter/interfaces/Parser.Language.html Parser.Language}
+ * @see {@linkcode https://tree-sitter.github.io/node-tree-sitter/interfaces/Language.html Parser.Language}
  */
 export const ocaml_interface: Language;
 
 /**
  * The tree-sitter language object for OCaml types.
  *
- * @see {@linkcode https://tree-sitter.github.io/node-tree-sitter/interfaces/Parser.Language.html Parser.Language}
+ * @see {@linkcode https://tree-sitter.github.io/node-tree-sitter/interfaces/Language.html Parser.Language}
  */
 export const ocaml_type: Language;
 

@@ -18,6 +18,11 @@
         "bindings/node/binding.cc",
       ],
       "conditions": [
+        ["OS=='linux'", {
+          "ldflags": [
+            "-Wl,-z,relro,-z,now",
+          ],
+        }],
         ["OS!='win'", {
           "cflags_c": [
             "-std=c11",

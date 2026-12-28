@@ -1,12 +1,14 @@
 """OCaml grammar for tree-sitter"""
 
-from importlib.resources import files as _files
-
 from ._binding import language_ocaml, language_ocaml_interface, language_ocaml_type
 
 
 def _get_query(name, file):
-    query = _files(f"{__package__}.queries") / file
+    files = globals().get("_files")
+    if files is None:
+        from importlib.resources import files
+        globals()["_files"] = files
+    query = files(f"{__package__}.queries") / file
     globals()[name] = query.read_text()
     return globals()[name]
 
